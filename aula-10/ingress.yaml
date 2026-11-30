@@ -1,0 +1,45 @@
+# API utilizada para criar um recurso Ingress
+apiVersion: networking.k8s.io/v1
+
+# Tipo de recurso que estamos criando
+kind: Ingress
+
+# Metadados do Ingress
+metadata:
+  # Nome do nosso recurso Ingress
+  name: nginx-ingress
+
+# Especificações e regras de roteamento
+spec:
+
+  # Define qual Ingress Controller será responsável
+  # por interpretar e executar estas regras
+  ingressClassName: traefik
+
+  # Lista de regras de roteamento
+  rules:
+
+    # Domínio que será utilizado para acessar a aplicação
+    - host: nginx.local
+
+      # Configurações de roteamento HTTP
+      http:
+        paths:
+
+          # Regra para o caminho informado na URL
+          - path: /
+
+            # Define como o caminho será interpretado
+            # Prefix: aceita o caminho informado e seus subcaminhos
+            pathType: Prefix
+
+            # Define o destino para onde a requisição será encaminhada
+            backend:
+              service:
+
+                # Nome do Service que receberá a requisição
+                name: nginx-service
+
+                # Porta disponibilizada pelo Service
+                port:
+                  number: 80
